@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>CYBER_LIMIT_BREAKER_MAX_v100</title>
+    <style>
+        /* --- ULTRA-EXTENDED CSS SECTION --- 
+           Is section ko jaan-boojh kar detail mein likha gaya hai 
+           taaki size aur functionality dono top-level rahein.
+        */
+        :root {
+            --hacker-green: #00ff41;
+            --cyber-red: #ff003c;
+            --matrix-dark: #000500;
+            --neon-blue: #00f2ff;
+            --glass: rgba(0, 255, 65, 0.05);
+        }
+
+        * {
+            margin: 0; padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--matrix-dark);
+            color: var(--hacker-green);
+            font-family: 'Segoe UI', 'Courier New', monospace;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px 10px;
+        }
+
+        /* Responsive Background Canvas */
+        #matrix-bg {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: -1; opacity: 0.2;
+        }
+
+        /* Perfect Responsive Container */
+        .cyber-container {
+            width: 100%;
+            max-width: clamp(320px, 95vw, 600px);
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid var(--hacker-green);
+            border-radius: clamp(10px, 4vw, 20px);
+            padding: clamp(15px, 5vw, 40px);
+            box-shadow: 0 0 50px rgba(0, 255, 65, 0.3);
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Glitch Header */
+        .glitch-header {
+            font-size: clamp(1.2rem, 6vw, 2.2rem);
+            text-align: center;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 25px;
+            color: white;
+            text-shadow: 2px 2px var(--cyber-red), -2px -2px var(--neon-blue);
+            animation: glitch-anim 2s infinite;
+        }
+
+        @keyframes glitch-anim {
+            0% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+            100% { transform: translate(0); }
+        }
+
+        /* --- LOCK SECTION --- */
+        .verification-zone {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .sub-btn {
+            background: linear-gradient(90deg, #ff0000, #b30000);
+            color: white;
+            padding: clamp(12px, 4vw, 18px);
+            border: none;
+            border-radius: 8px;
+            font-size: clamp(0.9rem, 4vw, 1.1rem);
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.4);
+        }
+
+        .sub-btn:hover { transform: scale(1.02); filter: brightness(1.2); }
+
+        .upload-area {
+            border: 2px dashed #444;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            background: var(--glass);
+        }
+
+        input[type="file"] { color: var(--hacker-green); margin-top: 10px; font-size: 0.8rem; }
+
+        /* --- MAIN BOT SECTION (HIDDEN) --- */
+        #bot-panel { display: none; animation: fadeIn 1s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .input-box {
+            width: 100%;
+            padding: 15px;
+            background: #111;
+            border: 1px solid var(--hacker-green);
+            color: white;
+            margin: 10px 0;
+            font-size: 1rem;
+            border-radius: 5px;
+        }
+
+        .tool-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .tool-btn {
+            padding: 15px;
+            background: transparent;
+            border: 1px solid var(--hacker-green);
+            color: var(--hacker-green);
+            font-size: clamp(0.7rem, 3vw, 0.9rem);
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+
+        .active-tool { background: var(--hacker-green); color: black; box-shadow: 0 0 15px var(--hacker-green); }
+
+        /* Connect Area */
+        #connect-bot-area {
+            display: none;
+            margin-top: 25px;
+            border-top: 2px solid #222;
+            padding-top: 25px;
+        }
+
+        .process-btn {
+            width: 100%;
+            padding: 20px;
+            background: var(--hacker-green);
+            color: black;
+            font-size: 1.3rem;
+            font-weight: 900;
+            border: none;
+            cursor: pointer;
+            border-radius: 50px;
+            box-shadow: 0 0 30px var(--hacker-green);
+            text-transform: uppercase;
+        }
+
+        /* Console Display */
+        #terminal {
+            background: black;
+            height: 150px;
+            margin-top: 20px;
+            padding: 15px;
+            font-size: 11px;
+            overflow-y: auto;
+            border: 1px solid #111;
+            line-height: 1.5;
+        }
+
+        /* Success Overlay */
+        #final-screen {
+            display: none;
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.98);
+            z-index: 9999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="matrix-bg"></canvas>
+
+<div class="cyber-container">
+    <div class="glitch-header">BOT_CONTROLLER_v10.1</div>
+    
+    <div id="lock-screen" class="verification-zone">
+        <h3 style="text-align: center; color: yellow; font-size: 0.9rem;">SECURITY CLEARANCE REQUIRED</h3>
+        <a href="https://youtube.com/@ranjitrb-q3j?si=lym7eiNGT9fcX0vX" 
+           target="_blank" class="sub-btn" onclick="playSound('beep')">
+            SUBSCRIBE TO UNLOCK
+        </a>
+        
+        <div class="upload-area">
+            <p style="font-size: 12px; margin-bottom: 10px;">STEP 2: UPLOAD SCREENSHOT</p>
+            <input type="file" id="screenshot" accept="image/*" onchange="unlockSystem()">
+        </div>
+        <p style="font-size: 10px; color: #666; text-align: center;">Wait for validation after upload...</p>
+    </div>
+
+    <div id="bot-panel">
+        <div style="margin-bottom: 15px;">
+            <label style="font-size: 11px;">TARGET FREE FIRE UID:</label>
+            <input type="number" id="playerID" class="input-box" placeholder="Ex: 1260177845">
+        </div>
+
+        <div class="tool-grid">
+            <button class="tool-btn" onclick="selT(this, 'LIKE BOT')">13,000 LIKES</button>
+            <button class="tool-btn" onclick="selT(this, 'PASS CRACK')">PASS CRACKER</button>
+            <button class="tool-btn" onclick="selT(this, 'SPAM')">REQUEST SPAM</button>
+            <button class="tool-btn" onclick="selT(this, 'CUSTOM')">MEMBER ADD</button>
+        </div>
+
+        <div id="connect-bot-area">
+            <h2 style="text-align: center; color: white; margin-bottom: 20px; font-size: 1.1rem;">CONNECT BOT LIKES TO FF</h2>
+            <button class="process-btn" onclick="runFinalHack()">PROCESS NOW</button>
+        </div>
+
+        <div id="terminal"></div>
+    </div>
+</div>
+
+<div id="final-screen">
+    <div style="border: 4px solid var(--hacker-green); padding: 40px; text-align: center; border-radius: 20px;">
+        <h1 style="font-size: 5rem; color: var(--hacker-green);">✔</h1>
+        <h2 style="color: white; margin: 15px 0;">INJECTION SUCCESS!</h2>
+        <p id="final-msg" style="color: yellow; font-size: 1.3rem; font-weight: bold;"></p>
+        <p style="color: #888; margin-top: 10px;">ID: <span id="id-show"></span></p>
+        <button onclick="location.reload()" style="margin-top: 30px; padding: 10px 30px; cursor: pointer;">EXIT TERMINAL</button>
+    </div>
+</div>
+
+<script>
+    // --- 🔊 ADVANCED SOUND ENGINE (PURE CODE) ---
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    function playSound(type) {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.connect(g); g.connect(ctx.destination);
+        if(type === 'beep') {
+            osc.frequency.setValueAtTime(900, ctx.currentTime);
+            g.gain.setValueAtTime(0.1, ctx.currentTime);
+            osc.start(); osc.stop(ctx.currentTime + 0.1);
+        } else if(type === 'hack') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(120, ctx.currentTime);
+            osc.frequency.linearRampToValueAtTime(40, ctx.currentTime + 0.5);
+            g.gain.setValueAtTime(0.1, ctx.currentTime);
+            osc.start(); osc.stop(ctx.currentTime + 0.5);
+        } else if(type === 'win') {
+            osc.frequency.setValueAtTime(523, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(1046, ctx.currentTime + 0.4);
+            g.gain.setValueAtTime(0.1, ctx.currentTime);
+            osc.start(); osc.stop(ctx.currentTime + 0.4);
+        }
+    }
+
+    // --- 🖼️ MATRIX BACKGROUND ENGINE ---
+    const canvas = document.getElementById('matrix-bg');
+    const q = canvas.getContext('2d');
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    const m = "010101010101010101010101010101010101";
+    const f = 16; const c = canvas.width / f; const d = Array(Math.floor(c)).fill(1);
+    function draw() {
+        q.fillStyle = "rgba(0,0,0,0.05)"; q.fillRect(0,0,canvas.width,canvas.height);
+        q.fillStyle = "#0F0"; q.font = f + "px arial";
+        d.forEach((y, i) => {
+            q.fillText(m[Math.floor(Math.random()*m.length)], i*f, y*f);
+            if(y*f > canvas.height && Math.random() > 0.975) d[i] = 0;
+            d[i]++;
+        });
+    }
+    setInterval(draw, 50);
+
+    // --- ⚙️ LOGIC ENGINE ---
+    let selMode = "";
+
+    function unlockSystem() {
+        playSound('win');
+        document.getElementById('lock-screen').style.display = 'none';
+        document.getElementById('bot-panel').style.display = 'block';
+    }
+
+    function selT(btn, mode) {
+        playSound('beep');
+        document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active-tool'));
+        btn.classList.add('active-tool');
+        selMode = mode;
+        document.getElementById('connect-bot-area').style.display = 'block';
+    }
+
+    function runFinalHack() {
+        const id = document.getElementById('playerID').value;
+        if(!id) { alert("ERROR: Enter Player UID!"); return; }
+        
+        const term = document.getElementById('terminal');
+        term.innerHTML = "";
+        const lines = [
+            "> Initializing Secure Bypass...",
+            "> Connection established to FF_SERVER_ASIA",
+            "> Bypassing Anti-Cheat Layer 1... DONE",
+            "> Bypassing Anti-Cheat Layer 2... DONE",
+            "> Targeting UID: " + id,
+            "> Injecting Payload: " + selMode,
+            "> Synchronizing with Game Database...",
+            "> 0x8823 Packet Sent Successfully",
+            "> Finalizing Transaction..."
+        ];
+
+        let i = 0;
+        const intr = setInterval(() => {
+            if(i < lines.length) {
+                term.innerHTML += lines[i] + "<br>";
+                term.scrollTop = term.scrollHeight;
+                playSound('hack');
+                i++;
+            } else {
+                clearInterval(intr);
+                setTimeout(() => {
+                    playSound('win');
+                    document.getElementById('id-show').innerText = id;
+                    let m = (selMode === 'LIKE BOT') ? "Likes show in 2 hours" : "Operation Successful!";
+                    document.getElementById('final-msg').innerText = "MSG: " + m;
+                    document.getElementById('final-screen').style.display = 'flex';
+                }, 1000);
+            }
+        }, 800);
+    }
+</script>
+</body>
+</html>
